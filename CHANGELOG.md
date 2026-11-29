@@ -1,5 +1,10 @@
 # Changelog
 
+## 29/11/2026 · Subtítulo de Resultados
+
+- Título da seção "Resultados" trocado para "Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida." (pedido do Marcos).
+- Teste em `tests/p20.spec.js` confere o texto novo.
+
 ## 28/11/2026 · P-20 · LP ao potencial: prova, conversão, medição e SEO
 
 - Boas práticas: o 77 do Lighthouse com consentimento aceito vem só de 2 auditorias do Clarity (cookies de terceiros e aviso do painel Issues); sem consentimento já era 100. Mantido, ver PR.
