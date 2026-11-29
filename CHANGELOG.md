@@ -1,5 +1,18 @@
 # Changelog
 
+## 28/11/2026 · P-20 · LP ao potencial: prova, conversão, medição e SEO
+
+- Boas práticas: o 77 do Lighthouse com consentimento aceito vem só de 2 auditorias do Clarity (cookies de terceiros e aviso do painel Issues); sem consentimento já era 100. Mantido, ver PR.
+- Fontes (Fraunces, IBM Plex Sans e Mono) hospedadas em `/fonts` com `font-display: swap`; Google Fonts removido da página e da CSP.
+- Cabeçalhos no `netlify.toml`: COOP `same-origin`, CSP liberando GTM, GA4, Clarity, Meta e Google Ads, cache imutável de `/fonts`. HSTS, nosniff e Referrer-Policy já existiam.
+- Seção "Resultados" (só as métricas do post publicado), faixa de confiança, "Ver projetos" para o portfólio, componente de depoimentos desligado e vazio.
+- Hero com prova curta no lugar da frase repetida (prazo do pré-diagnóstico atrás de flag, desligado); oferta com o que vem no 1º mês e pré-diagnóstico em destaque; 2º caminho para o formulário do blog (`?ref=lp`).
+- Variantes de H1/subtítulo por `?v=` (desligadas até o Marcos aprovar; padrão é o fallback). `noindex` por flag, desligado.
+- dataLayer: `cta_id` e `plano` no `whatsapp_click`, `section_view`, `faq_open`, `pre_diagnostico_cta` (canal blog). Rascunho GTM (não publicado) em `docs/gtm/`.
+- Home: link "Blog" trocado pelo post e pelo tema `trafego-pago-medido` (único post publicado do tema).
+- Testes: unitário das variantes (`npm run test:unit`) e `tests/p20.spec.js`.
+- Flags em `content/lp.json`.
+
 ## 2026-11-27 · llms.txt e Person
 
 - `/llms.txt` (resumo da LP para assistentes de IA), copiado ao `dist/` pelo build e servido como text/plain. CSP intacta.

@@ -19,6 +19,21 @@
   var campaign = params.get('utm_campaign');
   if (campaign) campaign = campaign.replace(/[^\w.\- ]/g, '').slice(0, 60) || null;
 
+  // ---- Variante de mensagem por anuncio (?v=...): so troca H1/subtitulo; padrao e o fallback
+  var variante = window.LPVariantes ? window.LPVariantes.aplicarNaPagina() : null;
+
+  // cta_id e plano de cada CTA de WhatsApp (medicao de campanha)
+  var CTAS = {
+    'hero': ['lp-hero', 'geral'],
+    'pre-diagnostico': ['lp-oferta-01', 'pre-diagnostico'],
+    'diagnostico': ['lp-oferta-02', 'diagnostico'],
+    'implantacao': ['lp-oferta-03', 'implantacao'],
+    'gestao': ['lp-oferta-04', 'gestao'],
+    'cta-final': ['lp-final', 'pre-diagnostico'],
+    'flutuante': ['lp-flutuante', 'geral'],
+    'rodape': ['lp-rodape', 'geral']
+  };
+
   document.querySelectorAll('a[data-wa]').forEach(function (a) {
     if (campaign) {
       var url = new URL(a.href);
@@ -32,12 +47,46 @@
         event: 'whatsapp_click',
         link_location: key.replace(/-/g, '_'),
         page_type: PAGE_TYPE,
-        ref: 'lp-' + key
+        ref: 'lp-' + key,
+        cta_id: (CTAS[key] || ['lp-' + key])[0],
+        plano: (CTAS[key] || [0, 'geral'])[1]
       };
+      if (variante) ev.variante = variante;
       push(ev);
       if (key === 'pre-diagnostico') {
         push({ event: 'pre_diagnostico_cta', link_location: ev.link_location, page_type: PAGE_TYPE, ref: ev.ref });
       }
+    });
+  });
+
+  // ---- Pre-diagnostico pelo formulario do blog (2o caminho). O lead e concluido no blog (sem API aberta
+  // para POST cruzado), entao aqui so registramos a intencao; generate_lead fica para o blog/GTM de la.
+  document.querySelectorAll('a[data-pre-blog]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      push({ event: 'pre_diagnostico_cta', link_location: a.getAttribute('data-pre-blog'), channel: 'blog_form', page_type: PAGE_TYPE, ref: 'lp' });
+    });
+  });
+
+  // ---- Secoes vistas (uma vez por secao) e FAQ aberta
+  if ('IntersectionObserver' in window) {
+    var visto = {};
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && !visto[e.target.id]) {
+          visto[e.target.id] = true;
+          push({ event: 'section_view', section_id: e.target.id, page_type: PAGE_TYPE });
+          so.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -40% 0px' });
+    ['resultados', 'oferta', 'como', 'faq', 'final'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) so.observe(el);
+    });
+  }
+  document.querySelectorAll('#faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) push({ event: 'faq_open', faq_pergunta: d.querySelector('summary').textContent.trim(), page_type: PAGE_TYPE });
     });
   });
 

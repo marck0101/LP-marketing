@@ -1,0 +1,69 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-11-28 23:59:00",
+  "containerVersion": {
+    "path": "accounts/PREENCHER/containers/PREENCHER/versions/0",
+    "name": "RASCUNHO P-20 - NAO PUBLICADO - conversoes Google Ads e Meta Pixel da LP",
+    "notes": "NAO PUBLICADO. Rascunho para o Marcos revisar e importar (Mesclar, nunca Substituir) no GTM-MNHZG36Q. Faltam: rotulo da conversao do Google Ads e ID do Pixel. Ver docs/gtm/README.md.",
+    "container": { "name": "LP tráfego pago (GTM-MNHZG36Q)", "publicId": "GTM-MNHZG36Q", "usageContext": ["WEB"] },
+    "tag": [
+      {
+        "name": "RASCUNHO - Google Ads - Conversao WhatsApp/Lead (AW-16574881068)",
+        "type": "awct",
+        "notes": "Conversao do Google Ads. Dispara em whatsapp_click e generate_lead. Exige ad_storage concedido.",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "conversionId", "value": "16574881068" },
+          { "type": "TEMPLATE", "key": "conversionLabel", "value": "PREENCHER_ROTULO_DA_CONVERSAO" },
+          { "type": "BOOLEAN", "key": "rdp", "value": "false" },
+          { "type": "TEMPLATE", "key": "conversionValue", "value": "" },
+          { "type": "TEMPLATE", "key": "currencyCode", "value": "BRL" }
+        ],
+        "firingTriggerId": ["TRG_WHATSAPP_CLICK", "TRG_GENERATE_LEAD"],
+        "consentSettings": {
+          "consentStatus": "needed",
+          "consentType": { "type": "LIST", "list": [ { "type": "TEMPLATE", "value": "ad_storage" } ] }
+        },
+        "tagFiringOption": "ONCE_PER_EVENT"
+      },
+      {
+        "name": "RASCUNHO - Meta Pixel - Lead (pixel PREENCHER_ID_DO_PIXEL)",
+        "type": "cvt_PREENCHER_TEMPLATE_FACEBOOK_PIXEL_DA_GALERIA",
+        "notes": "Usar o template 'Facebook Pixel' da Galeria de modelos do GTM (carrega o script de connect.facebook.net, permitido na CSP). NAO usar HTML personalizado: scripts inline sao bloqueados pela CSP da LP. Evento padrao: Lead. Exige ad_storage concedido.",
+        "parameter": [
+          { "type": "TEMPLATE", "key": "pixelId", "value": "PREENCHER_ID_DO_PIXEL" },
+          { "type": "TEMPLATE", "key": "eventName", "value": "Lead" },
+          { "type": "TEMPLATE", "key": "content_name", "value": "{{DLV - cta_id}}" }
+        ],
+        "firingTriggerId": ["TRG_WHATSAPP_CLICK", "TRG_GENERATE_LEAD"],
+        "consentSettings": {
+          "consentStatus": "needed",
+          "consentType": { "type": "LIST", "list": [ { "type": "TEMPLATE", "value": "ad_storage" } ] }
+        },
+        "tagFiringOption": "ONCE_PER_EVENT"
+      }
+    ],
+    "trigger": [
+      {
+        "triggerId": "TRG_WHATSAPP_CLICK",
+        "name": "CE - whatsapp_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          { "type": "EQUALS", "parameter": [ { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "whatsapp_click" } ] }
+        ]
+      },
+      {
+        "triggerId": "TRG_GENERATE_LEAD",
+        "name": "CE - generate_lead",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          { "type": "EQUALS", "parameter": [ { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" }, { "type": "TEMPLATE", "key": "arg1", "value": "generate_lead" } ] }
+        ]
+      }
+    ],
+    "variable": [
+      { "name": "DLV - cta_id", "type": "v", "parameter": [ { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" }, { "type": "TEMPLATE", "key": "name", "value": "cta_id" } ] },
+      { "name": "DLV - plano", "type": "v", "parameter": [ { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" }, { "type": "TEMPLATE", "key": "name", "value": "plano" } ] },
+      { "name": "DLV - ref", "type": "v", "parameter": [ { "type": "INTEGER", "key": "dataLayerVersion", "value": "2" }, { "type": "TEMPLATE", "key": "name", "value": "ref" } ] }
+    ]
+  }
+}

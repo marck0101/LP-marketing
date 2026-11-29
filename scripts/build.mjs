@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const wa = JSON.parse(readFileSync(join(raiz, 'content/whatsapp.json'), 'utf8'));
+const cfg = JSON.parse(readFileSync(join(raiz, 'content/lp.json'), 'utf8'));
 const SITE = 'https://lp.marck0101.com.br/';
 
 export function mensagem(chave) {
@@ -78,6 +79,32 @@ const ldServico = {
   }
 };
 
+// ---- Config (content/lp.json): variantes de H1, prazo, depoimentos, noindex
+const marcaH1 = (t) => esc(t).replace(/\*([^*]+)\*/g, (_, t) => `<em>${t}</em>`);
+function htmlDepoimentos() {
+  const d = cfg.depoimentos;
+  if (!d.ativo) return '';
+  if (!d.itens.length) throw new Error('depoimentos.ativo=true sem itens');
+  for (const i of d.itens) {
+    if (!i.texto || !i.nicho || i.autorizado !== true) throw new Error('depoimento sem texto, nicho ou autorizado:true');
+  }
+  const cards = d.itens.map((i) => `        <figure class="depoimento"><blockquote><p>${esc(i.texto)}</p></blockquote><figcaption>${esc(i.nicho)}${i.nome ? ' · ' + esc(i.nome) : ''}</figcaption></figure>`).join('\n');
+  return `  <section id="depoimentos" aria-labelledby="t-depoimentos">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">Depoimentos</span><h2 id="t-depoimentos">O que dizem os clientes</h2></div>
+      <div class="depoimentos">
+${cards}
+      </div>
+    </div>
+  </section>`;
+}
+const heroProva = () => cfg.prazoPreDiagnostico.ativo
+  ? `<p class="prova"><strong>${esc(cfg.prazoPreDiagnostico.texto)}</strong></p>
+      `
+  : '';
+const configCliente = `window.LP_CONFIG = ${JSON.stringify({ variantes: cfg.variantes })};
+`;
+
 const ATUALIZADA = '27/11/2026'; // data da política de privacidade (mudar junto com o texto)
 const rodape = readFileSync(join(raiz, 'scripts/parciais/rodape.html'), 'utf8');
 
@@ -88,7 +115,12 @@ function montar(arquivo) {
     return link(k).replace(/&/g, '&amp;');
   });
   return html
-    .replace('{{FAQ_HTML}}', faqHtml)
+    .replace('{{FAQ_HTML}}', () => faqHtml)
+    .replace('{{H1_PADRAO}}', () => marcaH1(cfg.variantes.padrao.h1))
+    .replace('{{SUB_PADRAO}}', () => esc(cfg.variantes.padrao.sub))
+    .replace('{{HERO_PRAZO}}', () => heroProva())
+    .replace('{{DEPOIMENTOS}}', () => htmlDepoimentos())
+    .replace('{{ROBOTS_META}}', () => cfg.noindex ? '<meta name="robots" content="noindex, follow">' : '')
     .replace('{{LD_SERVICO}}', JSON.stringify(ldServico, null, 2).replace(/</g, '<'))
     .replace('{{LD_FAQ}}', JSON.stringify(ldFaq, null, 2).replace(/</g, '<'))
     .replaceAll('{{ATUALIZADA}}', ATUALIZADA)
@@ -104,7 +136,8 @@ for (const f of ['index.html', 'privacidade.html']) {
   const resto = readFileSync(join(dist, f), 'utf8').match(/\{\{[^}]+\}\}/);
   if (resto) throw new Error(`marcador sem valor em ${f}: ${resto[0]}`);
 }
-for (const item of ['css', 'js', 'img', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
+for (const item of ['css', 'fonts', 'js', 'img', 'robots.txt', 'sitemap.xml', 'llms.txt']) {
   cpSync(join(raiz, item), join(dist, item), { recursive: true });
 }
-console.log('dist/ gerado');
+writeFileSync(join(dist, 'js/config.js'), configCliente);
+console.log('dist/ gerado' + (cfg.noindex ? ' (noindex LIGADO)' : ''));

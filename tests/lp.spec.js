@@ -106,16 +106,16 @@ test.describe('WhatsApp', () => {
     const ev = () => page.evaluate(() => window.dataLayer.filter((x) => x && x.event));
     await page.locator('a[data-wa="pre-diagnostico"]').click();
     let e = await ev();
-    expect(e).toContainEqual({ event: 'whatsapp_click', link_location: 'pre_diagnostico', page_type: 'lp_trafego', ref: 'lp-pre-diagnostico' });
+    expect(e).toContainEqual({ event: 'whatsapp_click', link_location: 'pre_diagnostico', page_type: 'lp_trafego', ref: 'lp-pre-diagnostico', cta_id: 'lp-oferta-01', plano: 'pre-diagnostico' });
     expect(e).toContainEqual({ event: 'pre_diagnostico_cta', link_location: 'pre_diagnostico', page_type: 'lp_trafego', ref: 'lp-pre-diagnostico' });
     await page.locator('a[data-wa="gestao"]').click();
     e = await ev();
-    expect(e).toContainEqual({ event: 'whatsapp_click', link_location: 'gestao', page_type: 'lp_trafego', ref: 'lp-gestao' });
+    expect(e).toContainEqual({ event: 'whatsapp_click', link_location: 'gestao', page_type: 'lp_trafego', ref: 'lp-gestao', cta_id: 'lp-oferta-04', plano: 'gestao' });
     await page.locator('.mais a[data-select="catalogo"]').click();
-    await page.locator('.mais a[data-select="blog"]').click();
+    await page.locator('.mais a[data-item="tema-trafego-pago-medido"]').click();
     e = await ev();
     expect(e).toContainEqual({ event: 'select_content', content_type: 'catalogo', item_id: 'catalogo', link_location: 'mais' });
-    expect(e).toContainEqual({ event: 'select_content', content_type: 'blog', item_id: 'blog', link_location: 'mais' });
+    expect(e).toContainEqual({ event: 'select_content', content_type: 'blog', item_id: 'tema-trafego-pago-medido', link_location: 'mais' });
     expect(JSON.stringify(e)).not.toContain('click_origin');
   });
 
@@ -126,6 +126,7 @@ test.describe('WhatsApp', () => {
     await expect(page.locator('#cookies')).toBeVisible();
     await expect(fab).toBeHidden(); // banner aberto: um não cobre o outro
     await page.getByRole('button', { name: 'Recusar' }).click();
+    await page.evaluate(() => document.getElementById('faq').scrollIntoView()); // longe de qualquer CTA de WhatsApp
     await expect(fab).toBeVisible();
     await expect(fab).toHaveAttribute('aria-label', 'Falar no WhatsApp');
     const vp = page.viewportSize();
@@ -186,7 +187,7 @@ test.describe('conteúdo e SEO', () => {
     await page.goto('/');
     const html = await page.content();
     expect(html).not.toMatch(/tailwind/i);
-    expect(html).not.toMatch(/ROAS|clientes atendidos|depoimento/i);
+    expect(html).not.toMatch(/clientes atendidos|depoimento/i); // ROAS/CPA: ver p20.spec.js (so as metricas do post publicado)
     const css = await (await page.request.get('/css/style.css')).text();
     expect(css).not.toMatch(/gradient/);
   });
@@ -196,7 +197,8 @@ test.describe('conteúdo e SEO', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     expect(errors).toEqual([]);
-    const externos = requests.filter((u) => !u.startsWith('http://127.0.0.1') && !/fonts\.(googleapis|gstatic)\.com/.test(u));
+    const externos = requests.filter((u) => !u.startsWith('http://127.0.0.1') );
+    expect(requests.some((u) => /fonts\.(googleapis|gstatic)\.com/.test(u))).toBe(false);
     expect(externos).toEqual([]);
   });
 
