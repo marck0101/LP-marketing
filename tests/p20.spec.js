@@ -15,7 +15,9 @@ test.describe('prova, conversão, medição e SEO', () => {
     await page.goto('/');
     const ids = await page.locator('main > section').evaluateAll((els) => els.map((e) => e.id));
     expect(ids.indexOf('resultados')).toBe(ids.indexOf('problema') + 1);
-    await expect(page.locator('#t-resultados')).toHaveText('Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida.');
+    await expect(page.locator('#t-resultados')).toHaveText('O que já medi, em números públicos');
+    await expect(page.locator('#resultados .sec-head .lead')).toHaveText('Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida.');
+    await expect(page.locator('#resultados')).not.toContainText('Sem valores de faturamento');
     const cards = page.locator('#resultados .res-card');
     await expect(cards).toHaveCount(2);
     for (const c of await cards.all()) {
