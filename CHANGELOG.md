@@ -1,5 +1,12 @@
 # Changelog
 
+## 29/11/2026 · P-25 · Permissions-Policy sem diretiva obsoleta
+
+- Sai `interest-cohort=()` do `Permissions-Policy` (netlify.toml). O FLoC foi encerrado e o Chrome avisa sobre a diretiva desconhecida. Teste em `tests/p20.spec.js`.
+- Lighthouse medido em 29/11, celular e desktop, sem e com consentimento:
+  - sem consentimento, 100 em Boas práticas;
+  - com consentimento, 79 e 78, só por causa dos cookies de terceiros do Clarity e do Bing. O detalhe está no PR e na ponte (P-25).
+
 ## 29/11/2026 · Subtítulo de Resultados
 
 - O título da seção "Resultados" continua "O que já medi, em números públicos".

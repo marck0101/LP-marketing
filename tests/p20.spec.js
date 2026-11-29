@@ -128,6 +128,8 @@ test.describe('cabeçalhos de segurança e fontes', () => {
     expect(csp).toContain("font-src 'self'");
     expect(csp).not.toContain('fonts.googleapis.com');
     expect(csp).not.toContain('unsafe-inline');
+    const pp = toml.match(/Permissions-Policy = "([^"]+)"/)[1];
+    expect(pp).not.toContain('interest-cohort');
   });
   test('fontes servidas do próprio domínio com font-display: swap', async ({ request }) => {
     const css = await (await request.get('/css/fonts.css')).text();
