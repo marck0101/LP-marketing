@@ -1,5 +1,12 @@
 # Changelog
 
+## 29/11/2026 · Subtítulo de Resultados
+
+- O título da seção "Resultados" continua "O que já medi, em números públicos".
+- O parágrafo abaixo dele passa a "Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida." (pedido do Marcos, corrigido depois da revisão do Cowork: a 1ª versão tinha trocado o título).
+- Sai do texto visível "Sem valores de faturamento ou de verba".
+- Teste em `tests/p20.spec.js` confere título, parágrafo e a frase removida.
+
 ## 28/11/2026 · P-20 · LP ao potencial: prova, conversão, medição e SEO
 
 - Boas práticas: o 77 do Lighthouse com consentimento aceito vem só de 2 auditorias do Clarity (cookies de terceiros e aviso do painel Issues); sem consentimento já era 100. Mantido, ver PR.
