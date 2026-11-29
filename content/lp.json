@@ -1,0 +1,24 @@
+{
+  "_leia": "Decisoes pendentes do Marcos ficam aqui, desligadas. O padrao em producao nao muda ate alguem ligar uma flag.",
+  "noindex": false,
+  "prazoPreDiagnostico": { "ativo": false, "texto": "Pré-diagnóstico grátis em PDF em até X dias" },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "variantes": {
+    "ativas": false,
+    "padrao": {
+      "h1": "Anúncio que você consegue *medir*, para negócios locais.",
+      "sub": "Eu cuido dos seus anúncios no Meta, Google e LinkedIn e deixo tudo rastreado, para você saber de onde vêm as conversas e o que vale a pena continuar pagando."
+    },
+    "google": {
+      "aprovada": false,
+      "h1": "Gestão de tráfego pago com cada clique *medido*, para negócios locais.",
+      "sub": "Eu configuro o Google Ads e a medição juntos, para você ver qual busca virou conversa no WhatsApp e o que vale continuar pagando."
+    },
+    "meta": {
+      "aprovada": false,
+      "h1": "Seu anúncio no Instagram e no Facebook trazendo conversa que dá para *medir*.",
+      "sub": "Eu cuido do Meta Ads e ligo cada mensagem de WhatsApp ao anúncio que a gerou, para você decidir com número, não com palpite."
+    },
+    "whatsapp": null
+  }
+}

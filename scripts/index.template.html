@@ -6,6 +6,7 @@
   <title>Gestão de tráfego pago em Santa Rosa/RS · Marcos Henrique</title>
   <meta name="description" content="Gestão de tráfego pago medida para negócios locais: Meta, Google e LinkedIn, com tagueamento e relatório mensal. Santa Rosa/RS, atendo online todo o Brasil. Pré-diagnóstico grátis.">
   <meta name="author" content="Marcos Henrique Corrêa">
+  {{ROBOTS_META}}
   <link rel="canonical" href="https://lp.marck0101.com.br/">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
@@ -25,9 +26,9 @@
   <!-- Consent Mode v2 (tudo negado) ANTES de qualquer tag. O GTM só carrega após o aceite. -->
   <script src="/js/consent.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
 
   <script type="application/ld+json" id="ld-servico">{{LD_SERVICO}}</script>
@@ -43,6 +44,7 @@
       <span class="logo-nome">marck0101</span>
     </a>
     <nav class="nav" aria-label="Seções da página">
+      <a href="#resultados">Resultados</a>
       <a href="#oferta">Oferta</a>
       <a href="#como">Como funciona</a>
       <a href="#sobre">Sobre</a>
@@ -55,16 +57,21 @@
   <section class="hero">
     <div class="wrap">
       <span class="label">Gestão de tráfego pago · Santa Rosa/RS · atendo todo o Brasil</span>
-      <h1>Anúncio que você consegue <em>medir</em>, para negócios locais.</h1>
-      <p class="lead">Eu cuido dos seus anúncios no Meta, Google e LinkedIn e deixo tudo rastreado, para você saber de onde vêm as conversas e o que vale a pena continuar pagando.</p>
-      <div class="acoes">
+      <h1 id="hero-h1">{{H1_PADRAO}}</h1>
+      <p class="lead" id="hero-sub">{{SUB_PADRAO}}</p>
+      <div class="acoes" data-cta-whatsapp>
         <a class="btn btn-acao" href="{{wa:hero}}" data-wa="hero" target="_blank" rel="noopener">Conversar no WhatsApp</a>
         <a class="btn" href="#oferta">Ver a oferta e os valores</a>
       </div>
-      <p class="assinatura">O básico, bem feito e medido.</p>
-      <div class="hero-meta">
-        <span>Meta Ads</span><span>Google Ads</span><span>LinkedIn Ads</span><span>GA4 + GTM com consentimento</span>
-      </div>
+      {{HERO_PRAZO}}<p class="prova">Resultado público: ROAS de cerca de 35x e CPA médio de R$&nbsp;3,70 em Google Ads, para um cliente de turismo. <a href="#resultados">Ver os resultados</a></p>
+    </div>
+  </section>
+
+  <section class="faixa" aria-label="Canais e atendimento">
+    <div class="wrap">
+      <ul class="faixa-lista">
+        <li>Meta Ads</li><li>Google Ads</li><li>LinkedIn Ads</li><li>Atendo online todo o Brasil</li><li>GA4 + GTM com consentimento</li>
+      </ul>
     </div>
   </section>
 
@@ -82,6 +89,32 @@
     </div>
   </section>
 
+  <section id="resultados" aria-labelledby="t-resultados">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">Resultados</span>
+        <h2 id="t-resultados">O que já medi, em números públicos</h2>
+        <p class="lead">Só o que já está publicado no blog, por nicho e canal. Sem valores de faturamento ou de verba.</p>
+      </div>
+      <div class="resultados">
+        <article class="res-card">
+          <span class="res-nicho">Turismo · Google Ads</span>
+          <p class="res-metrica">ROAS de cerca de 35x e CPA médio de R$&nbsp;3,70</p>
+          <p class="res-nota">Operação que dependeu de rastreamento preciso do primeiro ao último clique.</p>
+          <a class="res-link" href="https://blog.marck0101.com.br/blog/de-dev-a-gestor-de-trafego-como-o-codigo-virou-minha-maior-vantagem-no-marketing" data-select="resultado" data-item="resultado-turismo" data-loc="resultados" target="_blank" rel="noopener">Ler a história no blog <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="res-card">
+          <span class="res-nicho">Hotelaria · Hotel Ads</span>
+          <p class="res-metrica">Campanhas de Hotel Ads para um hotel 5 estrelas</p>
+          <p class="res-nota">Gestão de campanhas de Hotel Ads no Google.</p>
+          <a class="res-link" href="https://blog.marck0101.com.br/blog/de-dev-a-gestor-de-trafego-como-o-codigo-virou-minha-maior-vantagem-no-marketing" data-select="resultado" data-item="resultado-hotel" data-loc="resultados" target="_blank" rel="noopener">Ler a história no blog <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+      <p class="res-mais"><a class="btn btn-sm" href="https://marck0101.com.br/portfolio#landing-page" data-select="portfolio" data-item="ver-projetos" data-loc="resultados" target="_blank" rel="noopener">Ver projetos</a></p>
+    </div>
+  </section>
+{{DEPOIMENTOS}}
+
   <section id="oferta" aria-labelledby="t-oferta">
     <div class="wrap">
       <div class="sec-head">
@@ -91,7 +124,8 @@
       </div>
 
       <ol class="escada">
-        <li class="degrau">
+        <li class="degrau entrada">
+          <span class="selo">Comece por aqui</span>
           <span class="num">01 · Gratuito</span>
           <h3>Pré-diagnóstico</h3>
           <p class="preco" data-min="0" data-max="0"><small>valor</small>R$&nbsp;0</p>
@@ -100,7 +134,8 @@
             <li>Entregue em PDF</li>
             <li>Sem compromisso</li>
           </ul>
-          <a class="btn" href="{{wa:pre-diagnostico}}" data-wa="pre-diagnostico" target="_blank" rel="noopener">Quero o pré-diagnóstico</a>
+          <a class="btn btn-acao" href="{{wa:pre-diagnostico}}" data-wa="pre-diagnostico" data-cta-whatsapp target="_blank" rel="noopener">Quero o pré-diagnóstico</a>
+          <a class="alt" href="https://blog.marck0101.com.br/pre-diagnostico?ref=lp" data-pre-blog="oferta" target="_blank" rel="noopener">Prefere não usar o WhatsApp? Peça pelo blog</a>
         </li>
         <li class="degrau">
           <span class="num">02 · Pagamento único</span>
@@ -112,7 +147,7 @@
             <li>Leitura do funil</li>
             <li>Plano de ação</li>
           </ul>
-          <a class="btn" href="{{wa:diagnostico}}" data-wa="diagnostico" target="_blank" rel="noopener">Quero o diagnóstico</a>
+          <a class="btn" href="{{wa:diagnostico}}" data-wa="diagnostico" data-cta-whatsapp target="_blank" rel="noopener">Quero o diagnóstico</a>
         </li>
         <li class="degrau">
           <span class="num">03 · Pagamento único</span>
@@ -124,7 +159,7 @@
             <li>Landing page e ajustes</li>
             <li>Painel de acompanhamento</li>
           </ul>
-          <a class="btn" href="{{wa:implantacao}}" data-wa="implantacao" target="_blank" rel="noopener">Quero a implantação</a>
+          <a class="btn" href="{{wa:implantacao}}" data-wa="implantacao" data-cta-whatsapp target="_blank" rel="noopener">Quero a implantação</a>
         </li>
         <li class="degrau destaque">
           <span class="selo">Plano principal</span>
@@ -137,9 +172,18 @@
             <li>Relatório mensal</li>
             <li>Reunião para decidir os próximos passos</li>
           </ul>
-          <a class="btn btn-acao" href="{{wa:gestao}}" data-wa="gestao" target="_blank" rel="noopener">Quero a gestão mensal</a>
+          <a class="btn btn-acao" href="{{wa:gestao}}" data-wa="gestao" data-cta-whatsapp target="_blank" rel="noopener">Quero a gestão mensal</a>
         </li>
       </ol>
+
+      <div class="mes1" id="primeiro-mes">
+        <h3>O que você recebe no 1º mês da gestão</h3>
+        <ul>
+          <li><strong>Medição conferida:</strong> cada clique e cada mensagem de WhatsApp ligados ao anúncio de origem.</li>
+          <li><strong>Campanhas organizadas:</strong> estrutura simples, uma ideia por campanha, com a página de destino pronta.</li>
+          <li><strong>Primeiro relatório curto e reunião:</strong> o que mantém, o que corta e o que testa a seguir.</li>
+        </ul>
+      </div>
 
       <p class="nota-verba"><strong>A verba de anúncios não está inclusa.</strong> Ela é paga direto às plataformas (Meta, Google, LinkedIn), no seu cartão ou conta. Você vê cada real investido.</p>
     </div>
@@ -179,7 +223,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="label">Quer ver mais antes de falar?</span>
-        <h2 id="t-mais">Catálogo de serviços e blog</h2>
+        <h2 id="t-mais">Catálogo de serviços e leituras do blog</h2>
       </div>
       <div class="mais">
         <a class="cartao" href="https://servicos.marck0101.com.br" data-catalogo="" data-select="catalogo" data-item="catalogo" data-loc="mais" target="_blank" rel="noopener">
@@ -187,10 +231,15 @@
           <span>Perfil no Google Maps, catálogo online, tagueamento, painel e outros serviços do marck0101.</span>
           <em>Abre em nova aba</em>
         </a>
-        <a class="cartao" href="https://blog.marck0101.com.br" data-select="blog" data-item="blog" data-loc="mais" target="_blank" rel="noopener">
-          <strong>Blog</strong>
-          <span>Artigos sobre tráfego, medição e presença online para negócio local, em linguagem simples.</span>
-          <em>Abre em nova aba</em>
+        <a class="cartao" href="https://blog.marck0101.com.br/blog/de-dev-a-gestor-de-trafego-como-o-codigo-virou-minha-maior-vantagem-no-marketing" data-select="blog" data-item="post-de-dev-a-gestor" data-loc="mais" target="_blank" rel="noopener">
+          <strong>De dev a gestor de tráfego</strong>
+          <span>Como o código virou vantagem na gestão de tráfego: medir antes de escalar.</span>
+          <em>Blog · abre em nova aba</em>
+        </a>
+        <a class="cartao" href="https://blog.marck0101.com.br/temas/trafego-pago-medido" data-select="blog" data-item="tema-trafego-pago-medido" data-loc="mais" target="_blank" rel="noopener">
+          <strong>Tema: tráfego pago medido</strong>
+          <span>Google Ads e Meta Ads para negócios locais, com a medição configurada antes do primeiro real.</span>
+          <em>Blog · abre em nova aba</em>
         </a>
       </div>
     </div>
@@ -206,19 +255,22 @@
     </div>
   </section>
 
-  <section class="final" aria-labelledby="t-final" data-cta-whatsapp>
+  <section class="final" id="final" aria-labelledby="t-final" data-cta-whatsapp>
     <div class="wrap">
       <span class="label">Próximo passo</span>
       <h2 id="t-final">Comece pelo pré-diagnóstico gratuito</h2>
       <p>Me chame no WhatsApp, conte do seu negócio e receba em PDF uma análise rápida da sua presença no Google, dos anúncios e do site. Sem compromisso.</p>
       <div class="acoes">
         <a class="btn btn-acao" href="{{wa:cta-final}}" data-wa="cta-final" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn" href="https://blog.marck0101.com.br/pre-diagnostico?ref=lp" data-pre-blog="final" target="_blank" rel="noopener">Pedir pelo formulário do blog</a>
       </div>
     </div>
   </section>
 </main>
 
 {{RODAPE}}
+<script src="/js/config.js"></script>
+<script src="/js/variantes.js"></script>
 <script src="/js/app.js" defer></script>
 </body>
 </html>
