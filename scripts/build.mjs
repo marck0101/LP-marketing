@@ -124,7 +124,8 @@ function montar(arquivo) {
     .replace('{{LD_SERVICO}}', JSON.stringify(ldServico, null, 2).replace(/</g, '<'))
     .replace('{{LD_FAQ}}', JSON.stringify(ldFaq, null, 2).replace(/</g, '<'))
     .replaceAll('{{ATUALIZADA}}', ATUALIZADA)
-    .replaceAll('{{WA_NUMERO}}', wa.numero);
+    .replaceAll('{{WA_NUMERO}}', wa.numero)
+    .replaceAll('{{WA_EXIBICAO}}', wa.exibicao);
 }
 
 const dist = join(raiz, 'dist');
