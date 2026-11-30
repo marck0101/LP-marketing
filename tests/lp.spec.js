@@ -87,7 +87,7 @@ test.describe('WhatsApp', () => {
     const html = await page.content();
     expect(html).not.toContain('555599923469');
     expect(html).not.toContain('9 9923-4969');
-    expect(html).toContain('(55) 96337-0494');
+    expect(html).toContain(wa.exibicao);
   });
 
   test('utm_campaign é anexado à mensagem', async ({ page }) => {
