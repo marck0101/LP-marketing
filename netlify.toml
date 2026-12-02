@@ -10,7 +10,7 @@
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     X-Frame-Options = "DENY"
     Cross-Origin-Opener-Policy = "same-origin"
     # GTM/GA4/Clarity so carregam apos o aceite (js/consent.js). A CSP libera so o necessario, incluindo o que o GTM
