@@ -7,6 +7,12 @@
   - sem consentimento, 100 em Boas práticas;
   - com consentimento, 79 e 78, só por causa dos cookies de terceiros do Clarity e do Bing. O detalhe está no PR e na ponte (P-25).
 
+## 29/11/2026 · Número de WhatsApp corrigido
+
+- O número certo é 5555996337049, exibido como (55) 99633-7049. Estava 5555963370494 / (55) 96337-0494 na LP, na política de privacidade e no rodapé.
+- `content/whatsapp.json` é a fonte única: o build preenche `{{WA_NUMERO}}` e o novo `{{WA_EXIBICAO}}` (rodapé e privacidade, antes escritos à mão), além dos links `wa.me` e do telefone do JSON-LD.
+- Teste novo em `tests/unit/whatsapp.test.mjs`: confere o JSON e que o HTML gerado tem `wa.me/5555996337049` e não tem `963370494`.
+
 ## 29/11/2026 · Subtítulo de Resultados
 
 - O título da seção "Resultados" continua "O que já medi, em números públicos".
