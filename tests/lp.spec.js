@@ -159,7 +159,7 @@ test.describe('conteúdo e SEO', () => {
     await page.goto('/');
     const lds = await page.locator('script[type="application/ld+json"]').evaluateAll((s) => s.map((x) => JSON.parse(x.textContent)));
     expect(lds).toHaveLength(2);
-    const svc = lds.find((l) => l['@type'] === 'ProfessionalService');
+    const svc = lds.flatMap((l) => l['@graph'] || []).find((n) => n['@type'] === 'Service');
     const faq = lds.find((l) => l['@type'] === 'FAQPage');
     expect(faq.mainEntity.length).toBeGreaterThanOrEqual(5);
     const dom = await page.locator('.preco').evaluateAll((els) => els.map((e) => ({ min: Number(e.dataset.min), max: e.dataset.max === undefined ? undefined : Number(e.dataset.max), text: e.textContent.replace(/\s+/g, ' ') })));

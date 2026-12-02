@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { AREA_ATUACAO_TEXTO, AREA_SERVIDA, NEGOCIO, NEGOCIO_ID, pessoa } from './entidade.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const wa = JSON.parse(readFileSync(join(raiz, 'content/whatsapp.json'), 'utf8'));
@@ -41,32 +42,16 @@ const oferta = (name, description, spec) => ({
   itemOffered: { '@type': 'Service', name, description },
   priceSpecification: { priceCurrency: 'BRL', ...spec }
 });
-const ldServico = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
+// A LP não cria outro negócio: o serviço dela aponta para o #negocio único (scripts/entidade.mjs)
+const servicoLp = {
+  '@type': 'Service',
   '@id': SITE + '#servico',
-  name: 'marck0101 · Gestão de tráfego pago',
+  name: 'Gestão de tráfego pago',
   description: 'Gestão de tráfego pago medida para negócios locais (Meta, Google e LinkedIn), com tagueamento e relatório mensal.',
   url: SITE,
   image: SITE + 'img/og.png',
-  telephone: '+' + wa.numero,
-  slogan: 'O básico, bem feito e medido.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Santa Rosa', addressRegion: 'RS', addressCountry: 'BR' },
-  areaServed: { '@type': 'Country', name: 'Brasil' },
-  founder: {
-    '@type': 'Person',
-    '@id': 'https://marck0101.com.br/#person',
-    name: 'Marcos Henrique Corrêa',
-    image: SITE + 'img/marcos-henrique-correa.webp',
-    url: 'https://marck0101.com.br',
-    sameAs: [
-      'https://www.linkedin.com/in/marcos-henrique-corr%C3%AAa-618392209/',
-      'https://github.com/marck0101',
-      'https://blog.marck0101.com.br',
-      'https://servicos.marck0101.com.br'
-    ]
-  },
-  priceRange: 'R$ 0 a partir de R$ 3.500',
+  provider: { '@id': NEGOCIO_ID },
+  areaServed: AREA_SERVIDA,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Escada de ofertas de tráfego pago',
@@ -77,6 +62,10 @@ const ldServico = {
       oferta('Gestão mensal de tráfego', 'Meta, Google e LinkedIn; otimização contínua, relatório mensal e reunião. Verba de anúncios paga direto às plataformas e não inclusa.', { '@type': 'UnitPriceSpecification', minPrice: 4200, unitCode: 'MON', unitText: 'mês' })
     ]
   }
+};
+const ldServico = {
+  '@context': 'https://schema.org',
+  '@graph': [NEGOCIO, pessoa(SITE + 'img/marcos-henrique-correa.webp'), servicoLp]
 };
 
 // ---- Config (content/lp.json): variantes de H1, prazo, depoimentos, noindex
@@ -123,6 +112,7 @@ function montar(arquivo) {
     .replace('{{ROBOTS_META}}', () => cfg.noindex ? '<meta name="robots" content="noindex, follow">' : '')
     .replace('{{LD_SERVICO}}', JSON.stringify(ldServico, null, 2).replace(/</g, '<'))
     .replace('{{LD_FAQ}}', JSON.stringify(ldFaq, null, 2).replace(/</g, '<'))
+    .replaceAll('{{AREA_ATUACAO}}', AREA_ATUACAO_TEXTO)
     .replaceAll('{{ATUALIZADA}}', ATUALIZADA)
     .replaceAll('{{WA_NUMERO}}', wa.numero)
     .replaceAll('{{WA_EXIBICAO}}', wa.exibicao);
