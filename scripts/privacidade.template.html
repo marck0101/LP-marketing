@@ -18,9 +18,10 @@
   <!-- Consent Mode v2 (tudo negado) ANTES de qualquer tag. O GTM só carrega após o aceite. -->
   <script src="/js/consent.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+  <!-- Mesmas fontes da LP, servidas daqui (o CSP bloqueia o Google Fonts). -->
+  <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -50,7 +51,7 @@
     <h2 id="coleta">O que esta página coleta sem o seu aceite</h2>
     <p><strong>Nada de medição</strong>: sem cookies de análise, sem pixel de anúncio, sem formulário. A página é estática, entregue pronta, sem banco de dados.</p>
     <p>A hospedagem (Netlify) registra dados técnicos de acesso, como endereço IP e tipo de navegador, por segurança e para a página funcionar. Não uso esses registros para identificar você.</p>
-    <p>As fontes de texto vêm do Google Fonts, então o seu navegador faz um pedido aos servidores do Google ao abrir a página (com o seu IP, como em qualquer download), sem cookies.</p>
+    <p>As fontes de texto são servidas por esta mesma página, sem pedido ao Google Fonts nem a outro serviço de fontes.</p>
 
     <h2 id="anuncios">Se você chegou por um anúncio</h2>
     <p>Esta página é o destino de anúncios no Meta (Facebook e Instagram), no Google e no LinkedIn. O clique no anúncio acontece dentro dessas plataformas e segue as políticas delas; o que elas registram sobre você lá não passa por esta página.</p>
