@@ -1,5 +1,13 @@
 # Changelog
 
+## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
+
+- Oferta, opção D: a gestão mensal vem em primeiro plano (escada de 3 degraus: gestão, diagnóstico, implantação); o pré-diagnóstico vira o link "Antes de decidir, peça o pré-diagnóstico". Valores mantidos. Ids de medição (`cta_id`, `plano`) não mudaram; no JSON-LD o pré-diagnóstico vai por último.
+- "Sem compromisso" (card e CTA final) vira "Gratuito, em PDF, com o que eu vejo na sua conta e no seu site."; "Você não precisa contratar tudo de uma vez." vira "Cada etapa tem entrega própria. Você decide a seguinte depois de ver a anterior."
+- Botões: "Pedir o pré-diagnóstico" (CTA final), "Solicitar diagnóstico", "Conversar sobre implantação", "Conversar sobre a gestão".
+- FAQ de prazo: "O prazo depende dos dados. Em geral só depois de alguns ciclos dá para tirar conclusões confiáveis, e eu mostro os números todo mês."
+- Caso de turismo sem valores em R$ (sai o CPA): fica o ROAS de cerca de 35x, com período (17 meses) e fonte.
+
 ## 29/11/2026 · P-25 · Permissions-Policy sem diretiva obsoleta
 
 - Sai `interest-cohort=()` do `Permissions-Policy` (netlify.toml). O FLoC foi encerrado e o Chrome avisa sobre a diretiva desconhecida. Teste em `tests/p20.spec.js`.

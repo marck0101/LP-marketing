@@ -28,11 +28,12 @@ test.describe('prova, conversão, medição e SEO', () => {
     await expect(page.locator('a[href="https://marck0101.com.br/portfolio#landing-page"]')).toHaveText('Ver projetos');
   });
 
-  test('só métricas do post: ROAS 35x e CPA R$ 3,70; sem 18x, fidelidade ou certificação', async ({ page }) => {
+  test('só métrica do post: ROAS 35x, sem valores em R$ do cliente; sem 18x, fidelidade ou certificação', async ({ page }) => {
     await prepare(page);
     await page.goto('/');
     const texto = (await page.locator('main').innerText()).replace(/ /g, ' ');
-    expect(texto).toContain('ROAS de cerca de 35x e CPA médio de R$ 3,70');
+    expect(texto).toContain('ROAS de cerca de 35x');
+    expect(texto).not.toMatch(/CPA médio|3,70/);
     expect(texto).not.toMatch(/18x|sem fidelidade|certificad|depoimento/i);
     const roas = [...texto.matchAll(/ROAS[^.,]{0,25}/g)].map((m) => m[0]);
     expect(roas.every((t) => t.startsWith('ROAS de cerca de 35x'))).toBe(true);
