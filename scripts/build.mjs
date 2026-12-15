@@ -21,7 +21,7 @@ const link = (chave) => `https://wa.me/${wa.numero}?text=${encodeURIComponent(me
 const faq = [
   ['A verba dos anúncios está inclusa?', 'Não. A verba é o que você paga às plataformas (Meta, Google, LinkedIn) para os anúncios rodarem, e vai direto para elas, no seu cartão ou conta. O valor da gestão é só o meu trabalho. Assim você vê cada real investido.'],
   ['Tem contrato ou fidelidade?', 'Prazo, forma de pagamento e eventual período mínimo são combinados na proposta, por escrito, antes de começar. Nada é decidido às pressas pelo WhatsApp.'],
-  ['Em quanto tempo eu vejo resultado?', 'Depende do ponto de partida, do mercado e da verba, então não prometo prazo. O que posso dizer: nas primeiras semanas o foco é medir direito e aprender o que funciona. Só depois de alguns ciclos de dados dá para tirar conclusões confiáveis.'],
+  ['Em quanto tempo eu vejo resultado?', 'O prazo depende dos dados. Em geral só depois de alguns ciclos dá para tirar conclusões confiáveis, e eu mostro os números todo mês.'],
   ['Preciso ter site para anunciar?', 'Não necessariamente. Em alguns casos um perfil bem cuidado no Google ou uma landing page simples bastam. No pré-diagnóstico eu digo o que faz sentido no seu caso, inclusive se vale a pena começar por outra coisa que não anúncio.'],
   ['Como eu acompanho o que está acontecendo?', 'Na gestão mensal você recebe um relatório curto e uma reunião para decidir os próximos passos. Os resultados são medidos com tagueamento próprio, então os números do relatório podem ser conferidos.'],
   ['O que é o pré-diagnóstico gratuito?', 'É uma análise rápida da sua presença no Google, dos seus anúncios (se houver) e do seu site, entregue em PDF. Você pode usar sozinho ou com outra pessoa; não é obrigatório contratar nada depois.']
@@ -56,10 +56,10 @@ const servicoLp = {
     '@type': 'OfferCatalog',
     name: 'Escada de ofertas de tráfego pago',
     itemListElement: [
-      oferta('Pré-diagnóstico gratuito', 'Análise rápida da presença no Google, anúncios e site, entregue em PDF.', { '@type': 'PriceSpecification', minPrice: 0, maxPrice: 0 }),
+      oferta('Gestão mensal de tráfego', 'Meta, Google e LinkedIn; otimização contínua, relatório mensal e reunião. Verba de anúncios paga direto às plataformas e não inclusa.', { '@type': 'UnitPriceSpecification', minPrice: 4200, unitCode: 'MON', unitText: 'mês' }),
       oferta('Diagnóstico de tráfego e medição', 'Auditoria de contas, tagueamento, funil e plano de ação.', { '@type': 'PriceSpecification', minPrice: 1250, maxPrice: 2000 }),
       oferta('Implantação', 'Tagueamento GA4/GTM/Pixel com consentimento, estrutura de campanhas, landing page e ajustes, painel.', { '@type': 'PriceSpecification', minPrice: 3500 }),
-      oferta('Gestão mensal de tráfego', 'Meta, Google e LinkedIn; otimização contínua, relatório mensal e reunião. Verba de anúncios paga direto às plataformas e não inclusa.', { '@type': 'UnitPriceSpecification', minPrice: 4200, unitCode: 'MON', unitText: 'mês' })
+      oferta('Pré-diagnóstico gratuito', 'Análise rápida da presença no Google, anúncios e site, entregue em PDF.', { '@type': 'PriceSpecification', minPrice: 0, maxPrice: 0 })
     ]
   }
 };

@@ -126,7 +126,7 @@ test.describe('WhatsApp', () => {
     await expect(page.locator('#cookies')).toBeVisible();
     await expect(fab).toBeHidden(); // banner aberto: um não cobre o outro
     await page.getByRole('button', { name: 'Recusar' }).click();
-    await page.evaluate(() => document.getElementById('faq').scrollIntoView()); // longe de qualquer CTA de WhatsApp
+    await page.evaluate(() => document.getElementById('como').scrollIntoView({ behavior: 'instant' })); // longe de qualquer CTA de WhatsApp (o #faq fica colado no CTA final em telas altas)
     await expect(fab).toBeVisible();
     await expect(fab).toHaveAttribute('aria-label', 'Falar no WhatsApp');
     const vp = page.viewportSize();
@@ -164,19 +164,21 @@ test.describe('conteúdo e SEO', () => {
     expect(faq.mainEntity.length).toBeGreaterThanOrEqual(5);
     const dom = await page.locator('.preco').evaluateAll((els) => els.map((e) => ({ min: Number(e.dataset.min), max: e.dataset.max === undefined ? undefined : Number(e.dataset.max), text: e.textContent.replace(/\s+/g, ' ') })));
     const offers = svc.hasOfferCatalog.itemListElement;
-    expect(offers).toHaveLength(dom.length);
-    offers.forEach((o, i) => {
+    // Opção D (14/12/2026): 3 degraus pagos na escada (gestão primeiro); o pré-diagnóstico é um link e fica por último no JSON-LD
+    expect(offers).toHaveLength(dom.length + 1);
+    const preDiag = offers[offers.length - 1].priceSpecification;
+    expect([preDiag.minPrice, preDiag.maxPrice]).toEqual([0, 0]);
+    offers.slice(0, dom.length).forEach((o, i) => {
       expect(o.priceCurrency).toBe('BRL');
       expect(o.priceSpecification.priceCurrency).toBe('BRL');
       expect(o.priceSpecification.minPrice).toBe(dom[i].min);
       expect(o.priceSpecification.maxPrice).toBe(dom[i].max);
     });
     const fmt = (n) => n.toLocaleString('pt-BR');
-    expect(dom[0].text).toContain('R$ 0');
+    expect(dom[0].text).toContain(`R$ ${fmt(4200)}`);
     expect(dom[1].text).toContain(`R$ ${fmt(1250)}`);
     expect(dom[1].text).toContain(`R$ ${fmt(2000)}`);
     expect(dom[2].text).toContain(`R$ ${fmt(3500)}`);
-    expect(dom[3].text).toContain(`R$ ${fmt(4200)}`);
     const qs = await page.locator('.faq summary').allTextContents();
     expect(qs).toEqual(faq.mainEntity.map((q) => q.name));
     await expect(page.locator('.nota-verba')).toContainText('não está inclusa');

@@ -107,10 +107,11 @@ section { padding: 3.5rem 0; border-top: 1px solid var(--linha); }
 .selo { position: absolute; top: -.8rem; left: 1.25rem; background: var(--tinta); color: var(--papel); font-family: var(--f-dado); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .6rem; border-radius: 4px; }
 .nota-verba { margin-top: 2rem; padding: 1rem 1.25rem; background: var(--papel-escuro); border-left: 3px solid var(--tijolo); border-radius: 0 var(--raio) var(--raio) 0; font-size: .9875rem; }
 @media (min-width: 40rem) { .escada { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 70rem) { .escada { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 70rem) { .escada { grid-template-columns: repeat(3, 1fr); } }
 
 .entrada { border: 2px solid var(--tijolo-acao); }
-.degrau .alt { font-size: .9rem; text-align: center; padding: .4rem 0; color: var(--tinta-suave); }
+.degrau .alt, .pre-diag .alt { font-size: .9rem; text-align: center; padding: .4rem 0; color: var(--tinta-suave); }
+.pre-diag { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.5rem 0 0; color: var(--tinta-suave); }
 .mes1 { margin-top: 2rem; padding: 1.25rem 1.5rem; border: 1px solid var(--tinta); border-radius: var(--raio); background: #fbf9f4; }
 .mes1 h3 { margin-bottom: .75rem; }
 .mes1 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; color: var(--tinta-suave); }
