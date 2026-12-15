@@ -6,7 +6,7 @@
 - "Sem compromisso" (card e CTA final) vira "Gratuito, em PDF, com o que eu vejo na sua conta e no seu site."; "Você não precisa contratar tudo de uma vez." vira "Cada etapa tem entrega própria. Você decide a seguinte depois de ver a anterior."
 - Botões: "Pedir o pré-diagnóstico" (CTA final), "Solicitar diagnóstico", "Conversar sobre implantação", "Conversar sobre a gestão".
 - FAQ de prazo: "O prazo depende dos dados. Em geral só depois de alguns ciclos dá para tirar conclusões confiáveis, e eu mostro os números todo mês."
-- Caso de turismo sem valores em R$ (sai o CPA): fica o ROAS de cerca de 35x, com período (17 meses) e fonte.
+- Caso de turismo sem valores em R$ (sai o CPA): fica o ROAS de cerca de 35x, com a fonte. O período (17 meses) fica para a decisão do Marcos.
 
 ## 29/11/2026 · P-25 · Permissions-Policy sem diretiva obsoleta
 
