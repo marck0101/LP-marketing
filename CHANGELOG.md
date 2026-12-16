@@ -3,7 +3,7 @@
 ## 15/12/2026 · Retirada do ROAS de cerca de 35x
 
 - Seção "O que já medi, em números públicos" oculta por decisão do Marcos, com o card de hotelaria e o link "Resultados" do menu. Volta quando houver um caso próprio aprovado: `content/lp.json` > `resultados.ativo = true` (HTML guardado em `scripts/parciais/resultados.html`).
-- Saem a frase de prova do hero e o card de turismo (ROAS de cerca de 35x) até confirmar de qual conta o número veio e se ele pode ser divulgado; o blog cita V4 e GH sem dizer qual. O card de hotelaria e o link "Resultados" ficam. `tests/p20.spec.js` agora exige que não haja "35x" nem ROAS na página.
+- Saem a frase de prova do hero e o card de turismo (ROAS de cerca de 35x) até confirmar de qual conta o número veio e se ele pode ser divulgado; o blog cita V4 e GH sem dizer qual. `tests/p20.spec.js` agora exige que não haja "35x" nem ROAS na página, nem a seção Resultados ou link para ela (ver item acima).
 
 ## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
 
