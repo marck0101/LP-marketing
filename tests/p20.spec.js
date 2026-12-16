@@ -10,22 +10,17 @@ async function prepare(page) {
 }
 
 test.describe('prova, conversão, medição e SEO', () => {
-  test('Resultados vem depois de "O problema", com nicho, canal, métrica e link do post publicado', async ({ page }) => {
+  // Secao Resultados oculta em 15/12/2026 (decisao do Marcos) ate haver um caso proprio aprovado.
+  // Para religar: content/lp.json > resultados.ativo = true (HTML em scripts/parciais/resultados.html).
+  test('Resultados oculta: sem a seção, sem card e sem link que leve a ela', async ({ page }) => {
     await prepare(page);
     await page.goto('/');
-    const ids = await page.locator('main > section').evaluateAll((els) => els.map((e) => e.id));
-    expect(ids.indexOf('resultados')).toBe(ids.indexOf('problema') + 1);
-    await expect(page.locator('#t-resultados')).toHaveText('O que já medi, em números públicos');
-    await expect(page.locator('#resultados .sec-head .lead')).toHaveText('Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida.');
-    await expect(page.locator('#resultados')).not.toContainText('Sem valores de faturamento');
-    const cards = page.locator('#resultados .res-card');
-    await expect(cards).toHaveCount(1);
-    for (const c of await cards.all()) {
-      await expect(c.locator('.res-nicho')).not.toBeEmpty();
-      await expect(c.locator('.res-metrica')).not.toBeEmpty();
-      expect(await c.locator('a.res-link').getAttribute('href')).toBe(POST);
-    }
-    await expect(page.locator('a[href="https://marck0101.com.br/portfolio#landing-page"]')).toHaveText('Ver projetos');
+    await expect(page.locator('#resultados')).toHaveCount(0);
+    await expect(page.locator('.res-card')).toHaveCount(0);
+    await expect(page.locator('a[href="#resultados"]')).toHaveCount(0);
+    await expect(page.locator('.nav')).not.toContainText('Resultados');
+    const html = fs.readFileSync('dist/index.html', 'utf8');
+    expect(html).not.toMatch(/id="resultados"|#resultados|O que já medi/);
   });
 
   test('sem ROAS nem "35x" sem fonte confirmada, sem valores em R$ do cliente; sem 18x, fidelidade ou certificação', async ({ page }) => {

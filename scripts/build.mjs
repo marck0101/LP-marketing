@@ -96,6 +96,10 @@ const configCliente = `window.LP_CONFIG = ${JSON.stringify({ variantes: cfg.vari
 
 const ATUALIZADA = '27/11/2026'; // data da política de privacidade (mudar junto com o texto)
 const rodape = readFileSync(join(raiz, 'scripts/parciais/rodape.html'), 'utf8');
+// Secao Resultados: desligada ate haver um caso proprio aprovado (content/lp.json > resultados.ativo).
+const resultadosLigado = cfg.resultados?.ativo === true;
+const secaoResultados = resultadosLigado ? readFileSync(join(raiz, 'scripts/parciais/resultados.html'), 'utf8') : '';
+const navResultados = resultadosLigado ? '      <a href="#resultados">Resultados</a>\r\n' : '';
 
 function montar(arquivo) {
   let html = readFileSync(join(raiz, 'scripts', arquivo), 'utf8').replace('{{RODAPE}}', rodape);
@@ -109,6 +113,8 @@ function montar(arquivo) {
     .replace('{{SUB_PADRAO}}', () => esc(cfg.variantes.padrao.sub))
     .replace('{{HERO_PRAZO}}', () => heroProva())
     .replace('{{DEPOIMENTOS}}', () => htmlDepoimentos())
+    .replace('{{RESULTADOS}}', () => secaoResultados)
+    .replace('{{NAV_RESULTADOS}}', () => navResultados)
     .replace('{{ROBOTS_META}}', () => cfg.noindex ? '<meta name="robots" content="noindex, follow">' : '')
     .replace('{{LD_SERVICO}}', JSON.stringify(ldServico, null, 2).replace(/</g, '<'))
     .replace('{{LD_FAQ}}', JSON.stringify(ldFaq, null, 2).replace(/</g, '<'))
