@@ -2,6 +2,7 @@
   "_leia": "Decisoes pendentes do Marcos ficam aqui, desligadas. O padrao em producao nao muda ate alguem ligar uma flag.",
   "noindex": false,
   "prazoPreDiagnostico": { "ativo": false, "texto": "Pré-diagnóstico grátis em PDF em até X dias" },
+  "resultados": { "ativo": false, "_motivo": "Oculta em 15/12/2026 por decisao do Marcos: volta quando houver um caso proprio aprovado. O HTML fica em scripts/parciais/resultados.html." },
   "depoimentos": { "ativo": false, "itens": [] },
   "variantes": {
     "ativas": false,
