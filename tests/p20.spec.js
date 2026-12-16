@@ -88,7 +88,8 @@ test.describe('prova, conversão, medição e SEO', () => {
     await prepare(page);
     await page.goto('/');
     await page.getByRole('button', { name: 'Recusar' }).click();
-    const chaves = await page.locator('a[data-wa]').evaluateAll((els) => els.map((e) => e.getAttribute('data-wa')));
+    // 'auditoria' (offer_id) só emite após o aceite: coberto em auditoria.spec.js
+    const chaves = (await page.locator('a[data-wa]').evaluateAll((els) => els.map((e) => e.getAttribute('data-wa')))).filter((k) => k !== 'auditoria');
     for (const k of chaves) {
       await page.evaluate((key) => {
         const a = document.querySelector(`a[data-wa="${key}"]`);

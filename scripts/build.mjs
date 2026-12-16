@@ -59,6 +59,7 @@ const servicoLp = {
       oferta('Gestão mensal de tráfego', 'Meta, Google e LinkedIn; otimização contínua, relatório mensal e reunião. Verba de anúncios paga direto às plataformas e não inclusa.', { '@type': 'UnitPriceSpecification', minPrice: 4200, unitCode: 'MON', unitText: 'mês' }),
       oferta('Diagnóstico de tráfego e medição', 'Auditoria de contas, tagueamento, funil e plano de ação.', { '@type': 'PriceSpecification', minPrice: 1250, maxPrice: 2000 }),
       oferta('Implantação', 'Tagueamento GA4/GTM/Pixel com consentimento, estrutura de campanhas, landing page e ajustes, painel.', { '@type': 'PriceSpecification', minPrice: 3500 }),
+      oferta('Auditoria de tracking', '1 site, 1 contêiner GTM, 1 propriedade GA4 e até 2 plataformas de anúncio. Confere GTM, GA4, Meta Pixel e API de Conversões, conversões do Google Ads, consentimento, UTMs e o caminho até o WhatsApp. Entrega em 5 dias úteis depois dos acessos: PDF com resumo, achados e plano de 30 dias, mais conversa de 30 minutos. Não inclui correção das falhas, painel nem gestão de campanhas. O valor vira crédito se a implantação for contratada em até 30 dias.', { '@type': 'PriceSpecification', price: 590, minPrice: 590, maxPrice: 590 }),
       oferta('Pré-diagnóstico gratuito', 'Análise rápida da presença no Google, anúncios e site, entregue em PDF.', { '@type': 'PriceSpecification', minPrice: 0, maxPrice: 0 })
     ]
   }

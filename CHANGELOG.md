@@ -1,5 +1,11 @@
 # Changelog
 
+## 15/12/2026 · Oferta Auditoria de tracking
+
+- Novo degrau na escada: Auditoria de tracking, R$ 590, entrega em 5 dias úteis depois dos acessos (escopo, o que confere, entrega, o que não inclui e crédito de 30 dias na implantação). Preços anteriores não mudaram.
+- WhatsApp: ref `lp-auditoria`. Medição: `whatsapp_click` com `offer_id=auditoria-tracking`, `cta_id=lp-oferta-05`, `plano=auditoria-tracking`; só entra no dataLayer depois do aceite de análise.
+- JSON-LD, llms.txt e rascunho GTM (`DLV - offer_id`) atualizados. Testes em `tests/auditoria.spec.js`.
+
 ## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
 
 - Oferta, opção D: a gestão mensal vem em primeiro plano (escada de 3 degraus: gestão, diagnóstico, implantação); o pré-diagnóstico vira o link "Antes de decidir, peça o pré-diagnóstico". Valores mantidos. Ids de medição (`cta_id`, `plano`) não mudaram; no JSON-LD o pré-diagnóstico vai por último.
