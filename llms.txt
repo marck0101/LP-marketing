@@ -13,6 +13,7 @@
 - Pré-diagnóstico gratuito (R$ 0): análise rápida da presença no Google, dos anúncios e do site, entregue em PDF, sem obrigação de contratar.
 - Diagnóstico de tráfego e medição (R$ 1.250 a R$ 2.000): auditoria de contas, tagueamento, funil e plano de ação.
 - Implantação (a partir de R$ 3.500): tagueamento GA4/GTM/Pixel com consentimento, estrutura de campanhas, landing page e painel.
+- Auditoria de tracking (R$ 590, pagamento único): 1 site, 1 contêiner GTM, 1 propriedade GA4 e até 2 plataformas de anúncio. Confere GTM, GA4, Meta Pixel e API de Conversões, conversões do Google Ads, consentimento, UTMs e o caminho até o WhatsApp. Entrega em 5 dias úteis depois dos acessos: PDF com resumo, achados e plano de 30 dias, mais conversa de 30 minutos. Não inclui corrigir falhas, criar painel nem gerir campanhas. O valor vira crédito se a implantação for contratada em até 30 dias.
 - Gestão mensal (a partir de R$ 4.200 por mês): Meta, Google e LinkedIn, otimização contínua, relatório mensal e reunião. A verba de anúncios é paga direto às plataformas e não está inclusa.
 
 ## Links

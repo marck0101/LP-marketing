@@ -29,10 +29,14 @@
     'diagnostico': ['lp-oferta-02', 'diagnostico'],
     'implantacao': ['lp-oferta-03', 'implantacao'],
     'gestao': ['lp-oferta-04', 'gestao'],
+    'auditoria': ['lp-oferta-05', 'auditoria-tracking'],
     'cta-final': ['lp-final', 'pre-diagnostico'],
     'flutuante': ['lp-flutuante', 'geral'],
     'rodape': ['lp-rodape', 'geral']
   };
+
+  // Ofertas com identificador proprio no whatsapp_click (parametro offer_id)
+  var OFERTAS = { 'auditoria': 'auditoria-tracking' };
 
   document.querySelectorAll('a[data-wa]').forEach(function (a) {
     if (campaign) {
@@ -52,6 +56,12 @@
         plano: (CTAS[key] || [0, 'geral'])[1]
       };
       if (variante) ev.variante = variante;
+      // Oferta com identificador (offer_id): so entra no dataLayer apos o aceite de analise (readConsent, de consent.js).
+      if (OFERTAS[key]) {
+        var c = window.readConsent();
+        if (!(c && c.analytics === true)) return;
+        ev.offer_id = OFERTAS[key];
+      }
       push(ev);
       if (key === 'pre-diagnostico') {
         push({ event: 'pre_diagnostico_cta', link_location: ev.link_location, page_type: PAGE_TYPE, ref: ev.ref });

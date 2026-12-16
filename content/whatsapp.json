@@ -8,6 +8,7 @@
     "pre-diagnostico": { "ref": "lp-pre-diagnostico", "pedido": "Quero o pré-diagnóstico gratuito da minha presença no Google, dos anúncios e do site." },
     "diagnostico": { "ref": "lp-diagnostico", "pedido": "Quero saber mais sobre o diagnóstico de tráfego e medição." },
     "implantacao": { "ref": "lp-implantacao", "pedido": "Quero saber mais sobre a implantação (tagueamento, campanhas e painel)." },
+    "auditoria": { "ref": "lp-auditoria", "pedido": "Quero saber mais sobre a Auditoria de tracking." },
     "gestao": { "ref": "lp-gestao", "pedido": "Quero saber mais sobre a gestão mensal de tráfego." },
     "cta-final": { "ref": "lp-cta-final", "pedido": "Quero conversar sobre tráfego pago para o meu negócio." },
     "rodape": { "ref": "lp-rodape", "pedido": "Quero conversar sobre tráfego pago." }

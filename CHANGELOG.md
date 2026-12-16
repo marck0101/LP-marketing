@@ -1,5 +1,11 @@
 # Changelog
 
+## 15/12/2026 · Oferta Auditoria de tracking
+
+- Novo degrau na escada: Auditoria de tracking, R$ 590, entrega em 5 dias úteis depois dos acessos (escopo, o que confere, entrega, o que não inclui e crédito de 30 dias na implantação). Preços anteriores não mudaram.
+- WhatsApp: ref `lp-auditoria`. Medição: `whatsapp_click` com `offer_id=auditoria-tracking`, `cta_id=lp-oferta-05`, `plano=auditoria-tracking`; só entra no dataLayer depois do aceite de análise.
+- JSON-LD, llms.txt e rascunho GTM (`DLV - offer_id`) atualizados. Testes em `tests/auditoria.spec.js`.
+
 ## 15/12/2026 · Retirada do ROAS de cerca de 35x
 
 - Seção "O que já medi, em números públicos" oculta por decisão do Marcos, com o card de hotelaria e o link "Resultados" do menu. Volta quando houver um caso próprio aprovado: `content/lp.json` > `resultados.ativo = true` (HTML guardado em `scripts/parciais/resultados.html`).

@@ -109,6 +109,15 @@ section { padding: 3.5rem 0; border-top: 1px solid var(--linha); }
 @media (min-width: 40rem) { .escada { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 70rem) { .escada { grid-template-columns: repeat(3, 1fr); } }
 
+.degrau-auditoria { grid-column: 1 / -1; }
+.aud-intro { color: var(--tinta-suave); }
+.aud-grid { display: grid; gap: 1.25rem; }
+.aud-grid p { color: var(--tinta-suave); font-size: .9875rem; }
+.aud-grid .aud-t { font-family: var(--f-dado); font-size: .8125rem; color: var(--nota); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
+.aud-credito { padding: .75rem 1rem; background: var(--papel-escuro); border-left: 3px solid var(--tijolo); border-radius: 0 var(--raio) var(--raio) 0; font-size: .9875rem; }
+@media (min-width: 40rem) { .aud-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 70rem) { .aud-grid { grid-template-columns: repeat(4, 1fr); } .degrau-auditoria .btn { width: auto; align-self: flex-start; } }
+
 .entrada { border: 2px solid var(--tijolo-acao); }
 .degrau .alt, .pre-diag .alt { font-size: .9rem; text-align: center; padding: .4rem 0; color: var(--tinta-suave); }
 .pre-diag { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 1.5rem 0 0; color: var(--tinta-suave); }
