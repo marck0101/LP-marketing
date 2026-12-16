@@ -19,7 +19,7 @@ test.describe('prova, conversão, medição e SEO', () => {
     await expect(page.locator('#resultados .sec-head .lead')).toHaveText('Resultados que já contei no blog, por nicho e canal. Cada negócio tem o seu ponto de partida.');
     await expect(page.locator('#resultados')).not.toContainText('Sem valores de faturamento');
     const cards = page.locator('#resultados .res-card');
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(1);
     for (const c of await cards.all()) {
       await expect(c.locator('.res-nicho')).not.toBeEmpty();
       await expect(c.locator('.res-metrica')).not.toBeEmpty();
@@ -28,15 +28,17 @@ test.describe('prova, conversão, medição e SEO', () => {
     await expect(page.locator('a[href="https://marck0101.com.br/portfolio#landing-page"]')).toHaveText('Ver projetos');
   });
 
-  test('só métrica do post: ROAS 35x, sem valores em R$ do cliente; sem 18x, fidelidade ou certificação', async ({ page }) => {
+  test('sem ROAS nem "35x" sem fonte confirmada, sem valores em R$ do cliente; sem 18x, fidelidade ou certificação', async ({ page }) => {
     await prepare(page);
     await page.goto('/');
     const texto = (await page.locator('main').innerText()).replace(/ /g, ' ');
-    expect(texto).toContain('ROAS de cerca de 35x');
+    expect(texto).not.toMatch(/35\s?x/i);
+    expect(texto).not.toMatch(/ROAS/i);
     expect(texto).not.toMatch(/CPA médio|3,70/);
     expect(texto).not.toMatch(/18x|sem fidelidade|certificad|depoimento/i);
-    const roas = [...texto.matchAll(/ROAS[^.,]{0,25}/g)].map((m) => m[0]);
-    expect(roas.every((t) => t.startsWith('ROAS de cerca de 35x'))).toBe(true);
+    const html = fs.readFileSync('dist/index.html', 'utf8');
+    expect(html).not.toMatch(/35\s?x/i);
+    expect(html).not.toMatch(/ROAS/i);
   });
 
   test('depoimentos, prazo e noindex desligados por padrão; entrega do 1º mês visível', async ({ page }) => {

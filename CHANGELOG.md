@@ -1,5 +1,9 @@
 # Changelog
 
+## 15/12/2026 · Retirada do ROAS de cerca de 35x
+
+- Saem a frase de prova do hero e o card de turismo (ROAS de cerca de 35x) até confirmar de qual conta o número veio e se ele pode ser divulgado; o blog cita V4 e GH sem dizer qual. O card de hotelaria e o link "Resultados" ficam. `tests/p20.spec.js` agora exige que não haja "35x" nem ROAS na página.
+
 ## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
 
 - Oferta, opção D: a gestão mensal vem em primeiro plano (escada de 3 degraus: gestão, diagnóstico, implantação); o pré-diagnóstico vira o link "Antes de decidir, peça o pré-diagnóstico". Valores mantidos. Ids de medição (`cta_id`, `plano`) não mudaram; no JSON-LD o pré-diagnóstico vai por último.
