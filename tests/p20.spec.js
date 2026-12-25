@@ -135,4 +135,14 @@ test.describe('cabeçalhos de segurança e fontes', () => {
     expect(css).not.toMatch(/https?:\/\//);
     expect((await request.get('/fonts/fraunces-600.woff2')).status()).toBe(200);
   });
+  // T4 (25/12/2026): /pre-diagnostico no blog só tem WhatsApp e e-mail. Não prometa formulário
+  // até ele existir; quando existir, troque o texto e este teste juntos.
+  test('link para o pré-diagnóstico do blog não promete formulário', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/');
+    await expect(page.locator('main')).not.toContainText(/formulário do blog/i);
+    const final = page.locator('a[data-pre-blog="final"]');
+    await expect(final).toHaveText('Pedir por e-mail, pelo blog');
+    await expect(final).toHaveAttribute('href', 'https://blog.marck0101.com.br/pre-diagnostico?ref=lp');
+  });
 });
