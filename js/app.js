@@ -7,7 +7,11 @@
   var CATALOG_URL = 'https://servicos.marck0101.com.br';
   var PAGE_TYPE = 'lp_trafego';
 
-  function push(obj) { (window.dataLayer = window.dataLayer || []).push(obj); }
+  // Navegador do autor (?notrack=1, js/consent.js): nenhum evento vai para o dataLayer
+  function push(obj) {
+    if (window.isAuthorBrowserMarked && window.isAuthorBrowserMarked()) return;
+    (window.dataLayer = window.dataLayer || []).push(obj);
+  }
 
   // ---- Catalogo: reaponta links a partir da constante
   document.querySelectorAll('a[data-catalogo]').forEach(function (a) {

@@ -18,6 +18,8 @@ async function prepare(page) {
   return { requests, errors };
 }
 const trackerRequests = (reqs) => reqs.filter((u) => TRACKERS.test(u));
+// Domínio de produção servido pelo servidor local (playwright.config.js, --host-resolver-rules)
+const PROD = 'http://lp.marck0101.com.br:4173';
 
 test.describe('consentimento e medição', () => {
   test('nenhuma requisição de rastreio antes do consentimento; default negado vem primeiro', async ({ page }) => {
@@ -35,7 +37,7 @@ test.describe('consentimento e medição', () => {
 
   test('Aceitar carrega o GTM, emite consent update e cookie_consent_update', async ({ page }) => {
     const { requests } = await prepare(page);
-    await page.goto('/');
+    await page.goto(PROD + '/');
     await page.getByRole('button', { name: 'Aceitar' }).click();
     await expect(page.locator('#cookies')).toBeHidden();
     await expect.poll(() => requests.some((u) => /googletagmanager\.com\/gtm\.js\?id=GTM-MNHZG36Q/.test(u))).toBe(true);
@@ -63,6 +65,39 @@ test.describe('consentimento e medição', () => {
     await expect(page.locator('#cookies')).toBeHidden();
     await page.getByRole('button', { name: 'Preferências de cookies' }).click();
     await expect(page.locator('#cookies')).toBeVisible();
+  });
+});
+
+test.describe('onde mede: domínio de produção e navegador do autor', () => {
+  test('fora do domínio de produção (prévia, localhost) o GTM não carrega nem com aceite', async ({ page }) => {
+    const { requests } = await prepare(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Aceitar' }).click();
+    await page.waitForTimeout(500);
+    expect(trackerRequests(requests)).toEqual([]);
+    expect(await page.evaluate(() => window.measurementAllowed())).toBe(false);
+    // o clique continua indo para o dataLayer (sem GTM ninguém lê)
+    await page.locator('a[data-wa="hero"]').first().click();
+    expect(await page.evaluate(() => window.dataLayer.some((x) => x && x.event === 'whatsapp_click'))).toBe(true);
+  });
+
+  test('?notrack=1 desliga o GTM e os eventos em todas as páginas até ?notrack=0', async ({ page }) => {
+    const { requests } = await prepare(page);
+    await page.goto(PROD + '/?notrack=1');
+    await page.getByRole('button', { name: 'Aceitar' }).click();
+    await page.waitForTimeout(500);
+    expect(trackerRequests(requests)).toEqual([]);
+    await page.locator('a[data-wa="hero"]').first().click();
+    expect(await page.evaluate(() => window.dataLayer.some((x) => x && x.event === 'whatsapp_click'))).toBe(false);
+    // persiste: outra página, sem o parâmetro, com o aceite já salvo
+    await page.goto(PROD + '/privacidade');
+    await page.waitForTimeout(500);
+    expect(trackerRequests(requests)).toEqual([]);
+    expect(await page.evaluate(() => localStorage.getItem('analytics-optout'))).toBe('1');
+    // ?notrack=0 desfaz: o aceite salvo volta a carregar o GTM
+    await page.goto(PROD + '/?notrack=0');
+    await expect.poll(() => requests.some((u) => /gtm\.js\?id=GTM-MNHZG36Q/.test(u))).toBe(true);
+    expect(await page.evaluate(() => localStorage.getItem('analytics-optout'))).toBe(null);
   });
 });
 

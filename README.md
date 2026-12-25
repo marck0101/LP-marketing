@@ -32,6 +32,11 @@ links `wa.me` (número e ref), UTM, eventos do dataLayer, botão flutuante, h1 �
 `js/consent.js`, constante `GTM_ID` (no topo). Hoje `GTM-MNHZG36Q`; ver `plano-de-medicao.md` para o contêiner padrão.
 Não há `<noscript>` do GTM de propósito (carregaria sem consentimento).
 
+## Onde e para quem mede
+
+- Só em `lp.marck0101.com.br` (`PROD_HOSTS` em `js/consent.js`). Prévia da Netlify e localhost não carregam o GTM, nem com aceite.
+- Navegador do autor: abra qualquer página com `?notrack=1` (celular também). O GTM não carrega e nenhum evento vai para o `dataLayer`, em todas as páginas, até abrir uma com `?notrack=0`. Mesma chave do blog (`analytics-optout`), mas cada domínio tem o seu localStorage: marque cada site uma vez.
+
 ## Trocar o domínio do catálogo
 
 Desde 27/11/2026: `https://servicos.marck0101.com.br` (o subdomínio diz ao Google o que há lá dentro; `catalog0101.vercel.app` redireciona para ele). Constante `CATALOG_URL` em `js/app.js`
