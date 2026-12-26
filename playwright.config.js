@@ -5,7 +5,12 @@ module.exports = defineConfig({
   testDir: './tests',
   outputDir: './test-results',
   reporter: [['list']],
-  use: { baseURL: 'http://127.0.0.1:4173' },
+  use: {
+    baseURL: 'http://127.0.0.1:4173',
+    // O GTM só carrega no domínio de produção (js/consent.js). Para testar o caminho "mede",
+    // o domínio real aponta para o servidor local só dentro do Chromium dos testes.
+    launchOptions: { args: ['--host-resolver-rules=MAP lp.marck0101.com.br 127.0.0.1'] }
+  },
   webServer: {
     command: 'npx serve -l 4173 dist',
     url: 'http://127.0.0.1:4173',

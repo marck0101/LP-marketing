@@ -4,6 +4,13 @@
 
 - O botão secundário do CTA final dizia "Pedir pelo formulário do blog", mas `/pre-diagnostico` no blog só oferece WhatsApp e e-mail. Passa a dizer "Pedir por e-mail, pelo blog". O link e o `data-pre-blog="final"` não mudam, então a medição continua igual. Volta a falar em formulário quando o formulário do blog existir (item T4 da fila de conversão). Teste em `tests/p20.spec.js`.
 
+## 25/12/2026 · T7 · navegador do autor e medição só no domínio de produção
+
+- `?notrack=1` em qualquer página marca o navegador (localStorage `analytics-optout`, a mesma chave do blog): o GTM (e com ele GA4 e Clarity) não carrega nem com aceite, e `js/app.js` não empurra eventos para o `dataLayer`. Vale para todas as páginas até abrir uma com `?notrack=0`.
+- O GTM só carrega em `lp.marck0101.com.br` (lista exata em `js/consent.js`, `PROD_HOSTS`). Antes carregava em qualquer domínio depois do aceite, inclusive na prévia da Netlify (`deploy-preview-N--*.netlify.app`) e em localhost.
+- A regra de consentimento não mudou: sem aceite, nada carrega.
+- Testes: `tests/lp.spec.js` ("onde mede"); o Playwright aponta `lp.marck0101.com.br` para o servidor local (`--host-resolver-rules`) para testar o caminho que mede.
+
 ## 15/12/2026 · Retirada do ROAS de cerca de 35x
 
 - Seção "O que já medi, em números públicos" oculta por decisão do Marcos, com o card de hotelaria e o link "Resultados" do menu. Volta quando houver um caso próprio aprovado: `content/lp.json` > `resultados.ativo = true` (HTML guardado em `scripts/parciais/resultados.html`).
