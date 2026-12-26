@@ -1,5 +1,9 @@
 # Changelog
 
+## 25/12/2026 · Botão do pré-diagnóstico sem prometer formulário
+
+- O botão secundário do CTA final dizia "Pedir pelo formulário do blog", mas `/pre-diagnostico` no blog só oferece WhatsApp e e-mail. Passa a dizer "Pedir por e-mail, pelo blog". O link e o `data-pre-blog="final"` não mudam, então a medição continua igual. Volta a falar em formulário quando o formulário do blog existir (item T4 da fila de conversão). Teste em `tests/p20.spec.js`.
+
 ## 25/12/2026 · T6 · aceite único dos quatro sites, desligado por variável
 
 - Pedido T6 da fila de conversão, empilhado sobre o PR #15 (T7). Fica **desligado** até a decisão D2 do Marcos: só liga com `CONSENT_SHARED=1` no build da Netlify, junto com os outros três sites.
