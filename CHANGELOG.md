@@ -1,5 +1,9 @@
 # Changelog
 
+## 25/12/2026 · Botão do pré-diagnóstico sem prometer formulário
+
+- O botão secundário do CTA final dizia "Pedir pelo formulário do blog", mas `/pre-diagnostico` no blog só oferece WhatsApp e e-mail. Passa a dizer "Pedir por e-mail, pelo blog". O link e o `data-pre-blog="final"` não mudam, então a medição continua igual. Volta a falar em formulário quando o formulário do blog existir (item T4 da fila de conversão). Teste em `tests/p20.spec.js`.
+
 ## 25/12/2026 · T7 · navegador do autor e medição só no domínio de produção
 
 - `?notrack=1` em qualquer página marca o navegador (localStorage `analytics-optout`, a mesma chave do blog): o GTM (e com ele GA4 e Clarity) não carrega nem com aceite, e `js/app.js` não empurra eventos para o `dataLayer`. Vale para todas as páginas até abrir uma com `?notrack=0`.
