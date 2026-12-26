@@ -4,6 +4,15 @@
 
 - O botão secundário do CTA final dizia "Pedir pelo formulário do blog", mas `/pre-diagnostico` no blog só oferece WhatsApp e e-mail. Passa a dizer "Pedir por e-mail, pelo blog". O link e o `data-pre-blog="final"` não mudam, então a medição continua igual. Volta a falar em formulário quando o formulário do blog existir (item T4 da fila de conversão). Teste em `tests/p20.spec.js`.
 
+## 25/12/2026 · T6 · aceite único dos quatro sites, desligado por variável
+
+- Pedido T6 da fila de conversão, empilhado sobre o PR #15 (T7). Fica **desligado** até a decisão D2 do Marcos: só liga com `CONSENT_SHARED=1` no build da Netlify, junto com os outros três sites.
+- Cookie `m0101_consent` em `.marck0101.com.br` (`Path=/`, 180 dias, `SameSite=Lax`, `Secure`), valor `v1|AAAA-MM-DD|a1d0` (versão, data da escolha, análise sim/não, anúncios reservado e sempre `d0`). A escolha feita em qualquer um dos quatro sites vale para os outros; revogar num vale para todos.
+- Ligado: sem cookie = "não" e banner aberto; Recusar com o mesmo destaque de Aceitar; texto do banner e da política igual nos quatro; só análise (`ad_storage`, `ad_user_data` e `ad_personalization` negados); a chave antiga não vira aceite; `?notrack=1` continua vencendo.
+- Desligado (padrão), tudo igual a antes. Formato, como ligar e o que muda: README, "Aceite único dos quatro sites".
+- Na LP, com a variável ligada: o build troca `CONSENT_SHARED` para `true` no `dist/js/consent.js`, o banner ganha o texto comum e "Aceitar" perde o destaque extra (as duas com `.btn`), e a política ganha a seção `#aceite-unico`. Desligado, `dist/index.html` e `dist/privacidade.html` saem iguais aos de antes.
+- **Testes:** `tests/unit/aceite-unico.test.mjs` e `tests/aceite-unico.spec.js`: build de teste `dist-unico/` aberto no Chromium como `lp.marck0101.com.br` e `servicos.marck0101.com.br`; aceitar num host esconde o banner no outro, e revogar no outro desliga o GTM na LP.
+
 ## 25/12/2026 · T7 · navegador do autor e medição só no domínio de produção
 
 - `?notrack=1` em qualquer página marca o navegador (localStorage `analytics-optout`, a mesma chave do blog): o GTM (e com ele GA4 e Clarity) não carrega nem com aceite, e `js/app.js` não empurra eventos para o `dataLayer`. Vale para todas as páginas até abrir uma com `?notrack=0`.

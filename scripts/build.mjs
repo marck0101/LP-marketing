@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, rmSync, mkdirSync, cpSync } from 'node:fs'
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { AREA_ATUACAO_TEXTO, AREA_SERVIDA, NEGOCIO, NEGOCIO_ID, pessoa } from './entidade.mjs';
+import { consentJs, ligadoPeloAmbiente, marcadores } from './aceite-unico.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const wa = JSON.parse(readFileSync(join(raiz, 'content/whatsapp.json'), 'utf8'));
@@ -101,8 +102,13 @@ const resultadosLigado = cfg.resultados?.ativo === true;
 const secaoResultados = resultadosLigado ? readFileSync(join(raiz, 'scripts/parciais/resultados.html'), 'utf8') : '';
 const navResultados = resultadosLigado ? '      <a href="#resultados">Resultados</a>\r\n' : '';
 
+// Aceite unico dos quatro sites: so com CONSENT_SHARED=1 no build (scripts/aceite-unico.mjs)
+const aceiteUnico = ligadoPeloAmbiente();
+const marcasAceite = marcadores(aceiteUnico);
+
 function montar(arquivo) {
   let html = readFileSync(join(raiz, 'scripts', arquivo), 'utf8').replace('{{RODAPE}}', rodape);
+  for (const [marca, valor] of Object.entries(marcasAceite)) html = html.replaceAll(marca, () => valor);
   html = html.replace(/\{\{wa:([\w-]+)\}\}/g, (_, k) => {
     if (!wa.itens[k]) throw new Error('ref desconhecido: ' + k);
     return link(k).replace(/&/g, '&amp;');
@@ -124,7 +130,8 @@ function montar(arquivo) {
     .replaceAll('{{WA_EXIBICAO}}', wa.exibicao);
 }
 
-const dist = join(raiz, 'dist');
+// LP_DIST: pasta de saída do build de teste do aceite único (scripts/build-unico.mjs); o publicado é sempre dist/
+const dist = join(raiz, process.env.LP_DIST || 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
 writeFileSync(join(dist, 'index.html'), montar('index.template.html'));
@@ -137,4 +144,5 @@ for (const item of ['css', 'fonts', 'js', 'img', 'robots.txt', 'sitemap.xml', 'l
   cpSync(join(raiz, item), join(dist, item), { recursive: true });
 }
 writeFileSync(join(dist, 'js/config.js'), configCliente);
-console.log('dist/ gerado' + (cfg.noindex ? ' (noindex LIGADO)' : ''));
+writeFileSync(join(dist, 'js/consent.js'), consentJs(readFileSync(join(raiz, 'js/consent.js'), 'utf8'), aceiteUnico));
+console.log('dist/ gerado' + (cfg.noindex ? ' (noindex LIGADO)' : '') + (aceiteUnico ? ' (aceite unico LIGADO)' : ''));
